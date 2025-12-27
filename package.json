@@ -1,0 +1,59 @@
+{
+  "name": "powerlanguage",
+  "displayName": "PowerLanguage for MultiCharts",
+  "description": "Syntax highlighting and language support for PowerLanguage/EasyLanguage (MultiCharts, TradeStation)",
+  "version": "0.1.0",
+  "license": "MIT",
+  "author": "Francesco Falanga <falanga.fra@gmail.com>",
+  "publisher": "francesco-falanga",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "powerlanguage",
+        "aliases": [
+          "PowerLanguage",
+          "EasyLanguage",
+          "powerlanguage"
+        ],
+        "extensions": [
+          ".pla",
+          ".ela",
+          ".easylanguage"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "powerlanguage",
+        "scopeName": "source.powerlanguage",
+        "path": "./syntaxes/powerlanguage.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "powerlanguage",
+        "path": "./snippets/powerlanguage.json"
+      }
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ceccode/vscode-powerlanguage"
+  },
+  "keywords": [
+    "powerlanguage",
+    "easylanguage",
+    "multicharts",
+    "tradestation",
+    "trading",
+    "indicators",
+    "strategies"
+  ]
+}

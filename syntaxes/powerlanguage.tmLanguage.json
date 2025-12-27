@@ -1,0 +1,152 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "PowerLanguage",
+  "scopeName": "source.powerlanguage",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#keywords" },
+    { "include": "#control" },
+    { "include": "#operators" },
+    { "include": "#declarations" },
+    { "include": "#builtins" },
+    { "include": "#bar-data" },
+    { "include": "#functions" },
+    { "include": "#constants" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.powerlanguage",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.block.powerlanguage",
+          "begin": "\\{",
+          "end": "\\}"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.powerlanguage",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.powerlanguage",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.powerlanguage",
+          "match": "\\b-?\\d+(\\.\\d+)?\\b"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.powerlanguage",
+          "match": "(?i)\\b(if|then|else|begin|end|for|to|downto|while|repeat|until|once|and|or|not|crosses\\s+above|crosses\\s+below|crosses\\s+over|crosses\\s+under)\\b"
+        },
+        {
+          "name": "keyword.other.powerlanguage",
+          "match": "(?i)\\b(next\\s+bar|at\\s+market|at\\s+limit|at\\s+stop|this\\s+bar)\\b"
+        }
+      ]
+    },
+    "control": {
+      "patterns": [
+        {
+          "name": "keyword.control.order.powerlanguage",
+          "match": "(?i)\\b(buy|sell|sellshort|sell\\s+short|buytocover|buy\\s+to\\s+cover)\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.comparison.powerlanguage",
+          "match": "(<>|>=|<=|>|<|=)"
+        },
+        {
+          "name": "keyword.operator.arithmetic.powerlanguage",
+          "match": "(\\+|-|\\*|/)"
+        }
+      ]
+    },
+    "declarations": {
+      "patterns": [
+        {
+          "name": "storage.type.powerlanguage",
+          "match": "(?i)\\b(inputs|variables|arrays|vars|input)\\b"
+        },
+        {
+          "name": "storage.modifier.powerlanguage",
+          "match": "(?i)\\b(numericsimple|numericseries|stringsimple|stringseries|truefalse|numeric|string|intrabarpersist)\\b"
+        }
+      ]
+    },
+    "builtins": {
+      "patterns": [
+        {
+          "name": "support.function.builtin.powerlanguage",
+          "match": "(?i)\\b(Average|AverageFC|XAverage|WAverage|Highest|Lowest|HighestBar|LowestBar|RSI|Stochastic|SlowK|SlowD|FastK|FastD|MACD|MACDAvg|MACDDiff|CCI|Momentum|RateOfChange|StdDev|AvgTrueRange|TrueRange|BollingerBand|KeltnerChannel|ADX|DMI|DMIPlus|DMIMinus|ParabolicSAR|Pivot|PivotHighVS|PivotLowVS|LinearRegValue|LinearRegAngle|LinearRegSlope|Summation|AbsValue|Square|SquareRoot|Power|Log|ExpValue|Round|IntPortion|Ceiling|Floor|MaxList|MinList|Sine|Cosine|Tangent|ArcTangent|NumToStr|StrToNum|StrLen|LeftStr|RightStr|MidStr|Year|Month|DayOfMonth|DayOfWeek|Hour|Minute)\\b"
+        },
+        {
+          "name": "support.function.plot.powerlanguage",
+          "match": "(?i)\\b(Plot1|Plot2|Plot3|Plot4|Plot5|Plot6|Plot7|Plot8|Plot9|Plot10|NoPlot|SetPlotColor|SetPlotWidth|SetPlotType|SetPlotBGColor|Text_New|Text_SetString|Text_SetColor|ArrowUp|ArrowDown|HLine|SetBarBGColor|Alert)\\b"
+        },
+        {
+          "name": "support.function.order.powerlanguage",
+          "match": "(?i)\\b(SetStopLoss|SetProfitTarget|SetBreakeven|SetDollarTrailing|SetPercentTrailing|SetStopContract|SetStopShare|SetStopPosition)\\b"
+        }
+      ]
+    },
+    "bar-data": {
+      "patterns": [
+        {
+          "name": "variable.language.bardata.powerlanguage",
+          "match": "(?i)\\b(Open|High|Low|Close|Volume|OpenInt|UpTicks|DownTicks|Ticks|Range|TrueHigh|TrueLow|TypicalPrice|MedianPrice|WeightedClose|Date|Time|DateTime|BarNumber|CurrentBar|TotalBarsLoaded|LastBarOnChart|BarsSinceSession)\\b"
+        },
+        {
+          "name": "variable.language.position.powerlanguage",
+          "match": "(?i)\\b(MarketPosition|CurrentShares|CurrentContracts|EntryPrice|EntryName|ExitPrice|ExitName|BarsSinceEntry|BarsSinceExit|OpenPositionProfit|PositionProfit|MaxPositionProfit|MaxPositionLoss|GrossProfit|GrossLoss|NetProfit|TotalTrades|NumWinTrades|NumLosTrades)\\b"
+        }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        {
+          "name": "entity.name.function.powerlanguage",
+          "match": "\\b([A-Za-z_][A-Za-z0-9_]*)\\s*(?=\\()"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.powerlanguage",
+          "match": "(?i)\\b(true|false)\\b"
+        },
+        {
+          "name": "constant.language.color.powerlanguage",
+          "match": "(?i)\\b(Red|Green|Blue|Yellow|White|Black|Cyan|Magenta|Gray|DarkGray|LightGray|Orange|Pink|Purple|Brown)\\b"
+        },
+        {
+          "name": "constant.language.plottype.powerlanguage",
+          "match": "(?i)\\b(ptLine|ptHistogram|ptPoint|ptCross|ptLeftTick|ptRightTick)\\b"
+        }
+      ]
+    }
+  }
+}

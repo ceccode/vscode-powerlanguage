@@ -1,0 +1,12 @@
+# VS Code extension packages
+*.vsix
+
+# macOS
+.DS_Store
+
+# Node (if you add build tools later)
+node_modules/
+npm-debug.log
+
+# VS Code test folder
+.vscode-test/

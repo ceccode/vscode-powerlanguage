@@ -1,0 +1,214 @@
+{
+  "Indicator Template": {
+    "prefix": "indicator",
+    "body": [
+      "{ ============================================",
+      "  Indicator: ${1:IndicatorName}",
+      "  Description: ${2:Description}",
+      "  ============================================ }",
+      "",
+      "inputs:",
+      "\tLength( ${3:14} ) ;",
+      "",
+      "variables:",
+      "\tValue1( 0 ) ;",
+      "",
+      "Value1 = ${4:Average( Close, Length )} ;",
+      "",
+      "Plot1( Value1, \"${5:Plot}\" ) ;",
+      ""
+    ],
+    "description": "Create a new indicator template"
+  },
+  "Strategy Template": {
+    "prefix": "strategy",
+    "body": [
+      "{ ============================================",
+      "  Strategy: ${1:StrategyName}",
+      "  Description: ${2:Description}",
+      "  ============================================ }",
+      "",
+      "inputs:",
+      "\tFastLength( ${3:9} ),",
+      "\tSlowLength( ${4:21} ) ;",
+      "",
+      "variables:",
+      "\tFastMA( 0 ),",
+      "\tSlowMA( 0 ) ;",
+      "",
+      "FastMA = Average( Close, FastLength ) ;",
+      "SlowMA = Average( Close, SlowLength ) ;",
+      "",
+      "if MarketPosition = 0 then begin",
+      "\tif FastMA crosses above SlowMA then",
+      "\t\tBuy next bar at market ;",
+      "\tif FastMA crosses below SlowMA then",
+      "\t\tSellShort next bar at market ;",
+      "end ;",
+      ""
+    ],
+    "description": "Create a new strategy template"
+  },
+  "Function Template": {
+    "prefix": "function",
+    "body": [
+      "{ ============================================",
+      "  Function: ${1:FunctionName}",
+      "  Returns: ${2:Numeric}",
+      "  ============================================ }",
+      "",
+      "inputs:",
+      "\tPrice( NumericSeries ),",
+      "\tLength( NumericSimple ) ;",
+      "",
+      "variables:",
+      "\tResult( 0 ) ;",
+      "",
+      "${3:// Function logic}",
+      "Result = ${4:0} ;",
+      "",
+      "${1:FunctionName} = Result ;",
+      ""
+    ],
+    "description": "Create a new function template"
+  },
+  "If-Then-Begin-End": {
+    "prefix": "ifb",
+    "body": [
+      "if ${1:condition} then begin",
+      "\t${2:// code}",
+      "end ;"
+    ],
+    "description": "If-then with begin-end block"
+  },
+  "If-Then-Else": {
+    "prefix": "ife",
+    "body": [
+      "if ${1:condition} then begin",
+      "\t${2:// true}",
+      "end",
+      "else begin",
+      "\t${3:// false}",
+      "end ;"
+    ],
+    "description": "If-then-else with begin-end blocks"
+  },
+  "For Loop": {
+    "prefix": "for",
+    "body": [
+      "for ${1:i} = ${2:0} to ${3:Length - 1} begin",
+      "\t${4:// code}",
+      "end ;"
+    ],
+    "description": "For loop"
+  },
+  "While Loop": {
+    "prefix": "while",
+    "body": [
+      "while ${1:condition} begin",
+      "\t${2:// code}",
+      "end ;"
+    ],
+    "description": "While loop"
+  },
+  "Inputs Declaration": {
+    "prefix": "inputs",
+    "body": [
+      "inputs:",
+      "\t${1:ParamName}( ${2:DefaultValue} ) ;"
+    ],
+    "description": "Inputs declaration"
+  },
+  "Variables Declaration": {
+    "prefix": "variables",
+    "body": [
+      "variables:",
+      "\t${1:VarName}( ${2:0} ) ;"
+    ],
+    "description": "Variables declaration"
+  },
+  "Plot with Color": {
+    "prefix": "plotc",
+    "body": [
+      "Plot1( ${1:Value}, \"${2:Name}\" ) ;",
+      "if ${3:condition} then",
+      "\tSetPlotColor( 1, ${4:Green} )",
+      "else",
+      "\tSetPlotColor( 1, ${5:Red} ) ;"
+    ],
+    "description": "Plot with conditional coloring"
+  },
+  "Buy Order": {
+    "prefix": "buy",
+    "body": [
+      "Buy ( \"${1:EntryName}\" ) ${2:1} contracts next bar at ${3:market} ;"
+    ],
+    "description": "Buy order"
+  },
+  "Sell Order": {
+    "prefix": "sell",
+    "body": [
+      "Sell ( \"${1:ExitName}\" ) next bar at ${2:market} ;"
+    ],
+    "description": "Sell order"
+  },
+  "SellShort Order": {
+    "prefix": "sellshort",
+    "body": [
+      "SellShort ( \"${1:EntryName}\" ) ${2:1} contracts next bar at ${3:market} ;"
+    ],
+    "description": "SellShort order"
+  },
+  "BuyToCover Order": {
+    "prefix": "buytocover",
+    "body": [
+      "BuyToCover ( \"${1:ExitName}\" ) next bar at ${2:market} ;"
+    ],
+    "description": "BuyToCover order"
+  },
+  "Moving Average": {
+    "prefix": "ma",
+    "body": [
+      "${1:MA} = Average( ${2:Close}, ${3:Length} ) ;"
+    ],
+    "description": "Simple Moving Average"
+  },
+  "Exponential Moving Average": {
+    "prefix": "ema",
+    "body": [
+      "${1:EMA} = XAverage( ${2:Close}, ${3:Length} ) ;"
+    ],
+    "description": "Exponential Moving Average"
+  },
+  "Crosses Above": {
+    "prefix": "crossabove",
+    "body": [
+      "${1:Value1} crosses above ${2:Value2}"
+    ],
+    "description": "Crosses above condition"
+  },
+  "Crosses Below": {
+    "prefix": "crossbelow",
+    "body": [
+      "${1:Value1} crosses below ${2:Value2}"
+    ],
+    "description": "Crosses below condition"
+  },
+  "Market Position Check": {
+    "prefix": "mpos",
+    "body": [
+      "if MarketPosition = ${1|0,1,-1|} then begin",
+      "\t${2:// code}",
+      "end ;"
+    ],
+    "description": "Check market position (0=flat, 1=long, -1=short)"
+  },
+  "Risk Management": {
+    "prefix": "risk",
+    "body": [
+      "SetStopLoss( ${1:100} ) ;",
+      "SetProfitTarget( ${2:200} ) ;"
+    ],
+    "description": "Set stop loss and profit target"
+  }
+}
