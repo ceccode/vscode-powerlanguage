@@ -7,6 +7,7 @@ All notable changes to the "PowerLanguage for MultiCharts" extension will be doc
 ### Added
 
 - Initial release
+- Extension icon
 - Syntax highlighting for `.pla`, `.ela`, and `.easylanguage` files
 - Code snippets for indicators, strategies, functions, and common patterns
 - Bracket matching and auto-closing

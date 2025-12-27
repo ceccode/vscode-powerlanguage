@@ -3,6 +3,7 @@
   "displayName": "PowerLanguage for MultiCharts",
   "description": "Syntax highlighting and language support for PowerLanguage/EasyLanguage (MultiCharts, TradeStation)",
   "version": "0.1.0",
+  "icon": "images/icon.png",
   "license": "MIT",
   "author": "Francesco Falanga <falanga.fra@gmail.com>",
   "publisher": "francesco-falanga",
